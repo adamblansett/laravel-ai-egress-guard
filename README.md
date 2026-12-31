@@ -2,6 +2,9 @@
 
 Outbound AI/LLM egress guard for Laravel applications. Automatically detects and redacts (or blocks) secrets, PII, and Luhn-validated payment cards before prompts leave your app, enforces per-tenant daily and monthly token/USD budget caps in Laravel Cache, and plugs straight into `Http::withMiddleware(...)` or Guzzle stacks.
 
+> **Important AI Egress Disclaimer (No Guarantee of Complete Redaction):**
+> `laravel-ai-egress-guard` is an automated outbound LLM egress guard for Laravel provided **"as is"**, without warranty of any kind, under the MIT License. Redaction rules and budget caps **do not guarantee complete PII/secret detection, regulatory compliance, or production readiness**; validate egress policies and provider data-handling terms independently before production use.
+
 ## Features
 
 - **Secret & PII Redaction (`SecretRedactor`)**: Detects and scrubs emails, US SSNs, Luhn-validated credit cards (leaving non-Luhn numeric IDs intact), AWS keys (`AKIA...`), OpenAI (`sk-...`), Anthropic (`sk-ant-...`), Stripe (`sk_live_...`), GitHub (`ghp_...`), Bearer tokens, and PEM private keys across recursive arrays and JSON payloads.
